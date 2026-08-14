@@ -15,6 +15,8 @@ is the work. "No committed test asserts broken behavior."
   comment) · `just wss-report-html` · `just wss-test`.
 - Source-of-truth matrices: [`wss-precondition-matrix.csv`](./wss-precondition-matrix.csv),
   [`wss-batch-matrix.csv`](./wss-batch-matrix.csv).
+- Ratified write contract for dirty working trees:
+  [`dirty-tree-policy.md`](./dirty-tree-policy.md).
 
 ## The one question WSS answers
 
@@ -169,6 +171,25 @@ contract nobody ratified, which is worse than a documented hole:
 
 Neither is a *coverage* oversight: `just wss-audit` proves the tables match the CSV
 spec exactly for everything the spec does cover.
+
+Three further gaps are **ratified but not yet expressed in the matrix**, and are
+the next things to land:
+
+- **The dirty-tree policy axis.** [`dirty-tree-policy.md`](./dirty-tree-policy.md)
+  ratifies that a write to a path with uncommitted changes is refused, with
+  `Blind` as a config-gated force hatch that is off by default. The CSV does not
+  yet carry the `policy` key, so the grid currently describes only the permissive
+  reading. Until it does, the `Blind` and proof-carrying rows on dirty states
+  are **stale**.
+- **The unrelated-path (bystander) axis.** A write must not disturb paths it does
+  not name, in content **or index state**. Every cell varies exactly one path, so
+  this is outside the current coordinate system — and it is invisible to a content
+  check, because `materialize` resets the whole index without altering a byte.
+  The oracle already exists (`observe_git_state`); the cells do not.
+- **`move_file` has no cells at all.** The wire arm covers seven tools;
+  `move_file` also mutates, is agent-reachable, and hardcodes `Blind` on its
+  destination. Coverage is a hand-maintained list of invokers with nothing
+  checking it against the tools the server actually exposes.
 
 ## Authoring rules — how to change WSS
 
