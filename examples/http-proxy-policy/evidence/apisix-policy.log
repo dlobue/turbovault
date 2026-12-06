@@ -1,0 +1,44 @@
+PASS notes wiki read: HTTP 200
+PASS reference docs read: HTTP 200
+PASS notes demo write: HTTP 200
+PASS notes demo read: HTTP 200
+PASS notes demo edit: HTTP 200
+PASS notes demo reread: HTTP 200
+PASS wiki write denied: HTTP 404
+PASS reference write denied: HTTP 404
+PASS private read denied: HTTP 404
+PASS wrong vault denied: HTTP 404
+PASS missing vault denied: HTTP 404
+PASS traversal denied: HTTP 404
+PASS absolute denied: HTTP 404
+PASS backslash denied: HTTP 404
+PASS prefix sibling denied: HTTP 404
+PASS search denied: HTTP 404
+PASS resources denied: HTTP 404
+PASS resources listing denied: HTTP 404
+PASS prompt expansion denied: HTTP 404
+PASS active-vault switch denied: HTTP 404
+PASS batch denied: HTTP 404
+PASS move denied: HTTP 404
+PASS root endpoint denied: HTTP 404
+PASS legacy SSE endpoint denied: HTTP 404
+FAIL malformed JSON denied: HTTP 500
+<html>
+<head><title>500 Internal Server Error</title></head>
+<body>
+<center><h1>500 Internal Server Error</h1></center>
+<hr><center>openresty</center>
+<p><em>Powered by <a href="https://apisix.apache.org/">APISIX</a>.</em></p></body>
+</html>
+
+PASS top-level RPC array denied: HTTP 404
+PASS encoded body denied: HTTP 404
+PASS oversized body denied: HTTP 413
+PASS duplicate path denied: HTTP 404
+PASS duplicate vault denied: HTTP 404
+PASS duplicate tool denied: HTTP 404
+PASS escaped key decoded before policy: HTTP 404
+PASS escaped duplicate key denied: HTTP 404
+PASS escaped duplicate tool denied: HTTP 404
+PASS flattened-key collision denied: HTTP 404
+RESULT: 1 failure(s)

@@ -1,0 +1,7 @@
+{"level":"info","ts":1796588737.5150907,"msg":"using config from file","file":"/home/dominic/projects/reference-obsidian/turbovault/examples/http-proxy-policy/Caddyfile"}
+{"level":"info","ts":1796588737.5157292,"msg":"adapted config to JSON","adapter":"caddyfile"}
+{"level":"info","ts":1796588737.5163276,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x18492381f700"}
+{"level":"info","ts":1796588737.516381,"logger":"http.auto_https","msg":"automatic HTTPS is completely disabled for server","server_name":"srv0"}
+{"level":"info","ts":1796588737.5184386,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0x18492381f700"}
+{"level":"info","ts":1796588737.5184517,"logger":"http","msg":"servers shutting down with eternal grace period"}
+Valid configuration

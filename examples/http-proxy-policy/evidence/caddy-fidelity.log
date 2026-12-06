@@ -1,0 +1,3 @@
+FAIL valid JSON with trailing whitespace preserved: HTTP 502
+
+RESULT: 1 failure(s)

@@ -1,0 +1,17 @@
+2026-12-06
+f9e0f7bd09bd1d62412ead895a2e2e96573d9082
+
+Inspected code base: e30ef6b (before spike commits)
+v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=
+	dep	github.com/abiosoft/caddy-json-parse	v0.0.0-20210522205405-c57039f26567	h1:zy2z+OhjRuj15bSguoDqcDrjqNTPonbYaMYuHKbr3u8=
+HAProxy version 3.2.28-4a1fa39 2026/11/26 - https://haproxy.org/
+Status: long-term supported branch - will stop receiving fixes around Q2 2030.
+Known bugs: http://www.haproxy.org/bugs/bugs-3.2.28.html
+Running on: Linux 7.2.14-arch1-1 #1 SMP PREEMPT_DYNAMIC Fri, 30 Oct 2026 14:32:40 +0000 x86_64
+nginx version: nginx/1.30.8
+/usr/local/openresty//luajit/bin/luajit ./apisix/cli/apisix.lua version
+3.14.1
+["haproxy@sha256:6e68cf7542cc9e23f052ce6bf95af9d3373685fe1f766caa58a6620188f34099"]
+["owasp/modsecurity-crs@sha256:f48431235be64282e6120e1f0270e0d9233153b7354463ded5ba86b4dd6c3021"]
+["apache/apisix@sha256:c228717165ecf4c0055818c9e2d9843f7b303f17a6df9e5fbaf8eafeb5007ae4"]
+["caddy@sha256:cda07fe9d82728c7ac44d844306d435e98131423dc7b114f05a8a8ecfff94707"]

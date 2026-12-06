@@ -1,0 +1,9 @@
+# Synthetic test vaults only. Never point probe.py at a real vault.
+vaults:
+  - name: notes
+    path: /tmp/tv-proxy-spike/notes
+    is_default: true
+    write_backend: direct
+  - name: reference
+    path: /tmp/tv-proxy-spike/reference
+    write_backend: direct

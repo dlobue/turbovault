@@ -1,0 +1,4 @@
+2026/12/06 20:28:42 [notice] 1#1: ModSecurity-nginx v1.0.4 (rules loaded inline/local/remote: 0/18/0)
+2026/12/06 20:28:42 [notice] 1#1: libmodsecurity3 version 3.0.17
+nginx: the configuration file /policy/nginx.conf syntax is ok
+nginx: configuration file /policy/nginx.conf test is successful

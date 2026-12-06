@@ -1,0 +1,36 @@
+PASS notes wiki read: HTTP 200
+PASS reference docs read: HTTP 200
+PASS notes demo write: HTTP 200
+PASS notes demo read: HTTP 200
+PASS notes demo edit: HTTP 200
+PASS notes demo reread: HTTP 200
+PASS wiki write denied: HTTP 403
+PASS reference write denied: HTTP 403
+PASS private read denied: HTTP 403
+PASS wrong vault denied: HTTP 403
+PASS missing vault denied: HTTP 403
+PASS traversal denied: HTTP 403
+PASS absolute denied: HTTP 403
+PASS backslash denied: HTTP 403
+PASS prefix sibling denied: HTTP 403
+PASS search denied: HTTP 403
+PASS resources denied: HTTP 403
+PASS resources listing denied: HTTP 403
+PASS prompt expansion denied: HTTP 403
+PASS active-vault switch denied: HTTP 403
+PASS batch denied: HTTP 403
+PASS move denied: HTTP 403
+PASS root endpoint denied: HTTP 404
+PASS legacy SSE endpoint denied: HTTP 404
+PASS malformed JSON denied: HTTP 400
+PASS top-level RPC array denied: HTTP 403
+PASS encoded body denied: HTTP 415
+PASS oversized body denied: HTTP 413
+PASS duplicate path denied: HTTP 403
+PASS duplicate vault denied: HTTP 403
+PASS duplicate tool denied: HTTP 403
+PASS escaped key decoded before policy: HTTP 403
+PASS escaped duplicate key denied: HTTP 403
+PASS escaped duplicate tool denied: HTTP 403
+PASS flattened-key collision denied: HTTP 403
+RESULT: 0 failure(s)

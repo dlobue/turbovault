@@ -1,0 +1,56 @@
+# REJECTED MODULE: valid JSON with trailing whitespace can produce 502.
+# Kept for comparison, not a complete note-confidentiality boundary.
+# Requires github.com/abiosoft/caddy-json-parse; no runtime scripts.
+{
+	admin off
+	auto_https off
+}
+http://127.0.0.1:38101 {
+	bind 127.0.0.1
+	route {
+		@wrong_endpoint not path /mcp
+		respond @wrong_endpoint 404
+
+		# Session lifecycle only. No resource subscriptions are allowed below.
+		@session method GET DELETE
+		reverse_proxy @session 127.0.0.1:38100 {
+			flush_interval -1
+		}
+		@not_post not method POST
+		respond @not_post 405
+		@encoded header Content-Encoding *
+		respond @encoded 415
+		request_body {
+			max_size 1MB
+		}
+		json_parse strict
+
+		@control expression `{json.jsonrpc} == "2.0" && {json.method} in ["initialize", "notifications/initialized", "notifications/cancelled", "ping", "tools/list"]`
+		reverse_proxy @control 127.0.0.1:38100 {
+			flush_interval -1
+		}
+
+		# Regex below validates a DECODED path, never parses JSON.
+		# Portable, deliberately narrow spelling: no dot segments, hidden
+		# components, backslashes or absolute paths. No symlink resolution.
+		@note <<CEL
+			{json.jsonrpc} == "2.0"
+			&& {json.method} == "tools/call"
+			&& {json.params.arguments.path}.matches("^[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*[.]md$")
+			&& (
+				({json.params.arguments.vault} == "notes" && (
+					({json.params.name} == "read_note" && {json.params.arguments.path}.startsWith("wiki/"))
+					|| ({json.params.name} in ["read_note", "write_note", "edit_note"]
+						&& {json.params.arguments.path}.startsWith("projects/demo/"))
+				))
+				|| ({json.params.arguments.vault} == "reference"
+					&& {json.params.name} == "read_note"
+					&& {json.params.arguments.path}.startsWith("docs/"))
+			)
+			CEL
+		reverse_proxy @note 127.0.0.1:38100 {
+			flush_interval -1
+		}
+		respond "Denied by vault/tool/path policy" 403
+	}
+}

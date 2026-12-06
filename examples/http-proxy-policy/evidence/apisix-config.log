@@ -1,0 +1,3 @@
+/usr/local/openresty//luajit/bin/luajit ./apisix/cli/apisix.lua test
+Warning! Current maximum number of open file descriptors [1024] is not greater than 1024, please increase user limits by execute 'ulimit -n <new user limits>' , otherwise the performance is low.
+configuration test is successful

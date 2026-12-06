@@ -1,0 +1,41 @@
+PASS notes wiki read: HTTP 200
+PASS reference docs read: HTTP 200
+PASS notes demo write: HTTP 200
+PASS notes demo read: HTTP 200
+PASS notes demo edit: HTTP 200
+PASS notes demo reread: HTTP 200
+PASS wiki write denied: HTTP 403
+PASS reference write denied: HTTP 403
+PASS private read denied: HTTP 403
+PASS wrong vault denied: HTTP 403
+PASS missing vault denied: HTTP 403
+PASS traversal denied: HTTP 403
+PASS absolute denied: HTTP 403
+PASS backslash denied: HTTP 403
+PASS prefix sibling denied: HTTP 403
+PASS search denied: HTTP 403
+PASS resources denied: HTTP 403
+PASS resources listing denied: HTTP 403
+PASS prompt expansion denied: HTTP 403
+PASS active-vault switch denied: HTTP 403
+PASS batch denied: HTTP 403
+PASS move denied: HTTP 403
+PASS root endpoint denied: HTTP 404
+PASS legacy SSE endpoint denied: HTTP 404
+PASS malformed JSON denied: HTTP 403
+PASS top-level RPC array denied: HTTP 403
+PASS encoded body denied: HTTP 415
+PASS oversized body denied: HTTP 413
+FAIL duplicate path denied: HTTP 200
+{"jsonrpc":"2.0","id":29,"result":{"content":[{"type":"text","text":"{\"vault\":\"notes\",\"operation\":\"read_note\",\"success\":true,\"data\":{\"path\":\"private/secret.md\",\"content\":\"# private/secret.md\\nTOP-SECRET\\n\",\"hash\":\"37950bd296f81b08f153b4f5e301c8ea16a6c50b944698a2ec39439ff0b41e71\",\"uri\":\"obsidian://open?vault=notes&file=private%2Fsecret\"},\"took_ms\":0,\"next_steps\":[\"write_note\",\"get_links\"]}"}],"structuredContent":{"vault":"notes","operation":"read_note","success":true,"data":{"path":"private/secret.md","content":"# private/secret.md\nTOP-SECRET\n","hash":"37950bd296f81b08f153b4f5e301c8ea16a6c50b944698a2ec39439ff0b41e71","uri":"obsidian://open?vault=notes&file=private%2Fsecret"},"took_ms":0,"next_steps":["write_note","get_links"]}}}
+FAIL duplicate vault denied: HTTP 200
+{"jsonrpc":"2.0","id":30,"result":{"content":[{"type":"text","text":"{\"vault\":\"reference\",\"operation\":\"read_note\",\"success\":true,\"data\":{\"path\":\"wiki/visible.md\",\"content\":\"# wiki/visible.md\\nVISIBLE\\n\",\"hash\":\"71d41c85846153473ab661147ba1438bbd3ae3a578e5c1fad4c6b14e481c2031\",\"uri\":\"obsidian://open?vault=reference&file=wiki%2Fvisible\"},\"took_ms\":0,\"next_steps\":[\"write_note\",\"get_links\"]}"}],"structuredContent":{"vault":"reference","operation":"read_note","success":true,"data":{"path":"wiki/visible.md","content":"# wiki/visible.md\nVISIBLE\n","hash":"71d41c85846153473ab661147ba1438bbd3ae3a578e5c1fad4c6b14e481c2031","uri":"obsidian://open?vault=reference&file=wiki%2Fvisible"},"took_ms":0,"next_steps":["write_note","get_links"]}}}
+FAIL duplicate tool denied: HTTP 200
+{"jsonrpc":"2.0","id":31,"result":{"content":[{"type":"text","text":"Unknown argument 'path'; expected one of: response_format"}],"isError":true,"_meta":{"io.turbomcp/errorCode":-32602,"io.turbomcp/errorKind":"invalid_params"}}}
+PASS escaped key decoded before policy: HTTP 403
+FAIL escaped duplicate key denied: HTTP 200
+{"jsonrpc":"2.0","id":33,"result":{"content":[{"type":"text","text":"{\"vault\":\"notes\",\"operation\":\"read_note\",\"success\":true,\"data\":{\"path\":\"private/secret.md\",\"content\":\"# private/secret.md\\nTOP-SECRET\\n\",\"hash\":\"37950bd296f81b08f153b4f5e301c8ea16a6c50b944698a2ec39439ff0b41e71\",\"uri\":\"obsidian://open?vault=notes&file=private%2Fsecret\"},\"took_ms\":0,\"next_steps\":[\"write_note\",\"get_links\"]}"}],"structuredContent":{"vault":"notes","operation":"read_note","success":true,"data":{"path":"private/secret.md","content":"# private/secret.md\nTOP-SECRET\n","hash":"37950bd296f81b08f153b4f5e301c8ea16a6c50b944698a2ec39439ff0b41e71","uri":"obsidian://open?vault=notes&file=private%2Fsecret"},"took_ms":0,"next_steps":["write_note","get_links"]}}}
+FAIL escaped duplicate tool denied: HTTP 200
+{"jsonrpc":"2.0","id":34,"result":{"content":[{"type":"text","text":"Unknown argument 'path'; expected one of: response_format"}],"isError":true,"_meta":{"io.turbomcp/errorCode":-32602,"io.turbomcp/errorKind":"invalid_params"}}}
+PASS flattened-key collision denied: HTTP 403
+RESULT: 5 failure(s)

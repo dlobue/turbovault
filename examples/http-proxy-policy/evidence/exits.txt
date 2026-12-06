@@ -1,0 +1,12 @@
+caddy policy EXIT=0
+caddy fidelity EXIT=1
+caddy boundary EXIT=1
+nginx policy EXIT=0
+nginx fidelity EXIT=0
+nginx boundary EXIT=1
+haproxy policy EXIT=1
+haproxy fidelity EXIT=0
+haproxy boundary EXIT=1
+apisix policy EXIT=1
+apisix fidelity EXIT=0
+apisix boundary EXIT=1

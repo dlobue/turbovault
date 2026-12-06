@@ -1,0 +1,52 @@
+# Native parsed-JSON routing. Unmatched requests are denied with 404.
+upstreams:
+  - id: turbovault
+    type: roundrobin
+    nodes:
+      "127.0.0.1:38100": 1
+    timeout: {connect: 5, send: 3600, read: 3600}
+
+routes:
+  - id: session
+    uri: /mcp
+    methods: [GET, DELETE]
+    priority: 30
+    upstream_id: turbovault
+
+  - id: control
+    uri: /mcp
+    methods: [POST]
+    priority: 20
+    vars:
+      - [http_content_encoding, "!", "~~", "."]
+      - [http_content_type, "~~", "^application/json(?:;.*)?$"]
+      - [post_arg.jsonrpc, "==", "2.0"]
+      - [post_arg.method, in, [initialize, notifications/initialized, notifications/cancelled, ping, tools/list]]
+    upstream_id: turbovault
+
+  - id: note-policy
+    uri: /mcp
+    methods: [POST]
+    priority: 10
+    vars:
+      - [http_content_encoding, "!", "~~", "."]
+      - [http_content_type, "~~", "^application/json(?:;.*)?$"]
+      - [post_arg.jsonrpc, "==", "2.0"]
+      - [post_arg.method, "==", tools/call]
+      # Regex validates the decoded path, not JSON.
+      - [post_arg.params.arguments.path, "~~", "^[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*[.]md$"]
+      - - OR
+        - - AND
+          - [post_arg.params.arguments.vault, "==", notes]
+          - [post_arg.params.name, "==", read_note]
+          - [post_arg.params.arguments.path, "~~", "^wiki/"]
+        - - AND
+          - [post_arg.params.arguments.vault, "==", notes]
+          - [post_arg.params.name, in, [read_note, write_note, edit_note]]
+          - [post_arg.params.arguments.path, "~~", "^projects/demo/"]
+        - - AND
+          - [post_arg.params.arguments.vault, "==", reference]
+          - [post_arg.params.name, "==", read_note]
+          - [post_arg.params.arguments.path, "~~", "^docs/"]
+    upstream_id: turbovault
+#END

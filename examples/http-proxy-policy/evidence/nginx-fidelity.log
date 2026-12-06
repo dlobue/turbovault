@@ -1,0 +1,2 @@
+PASS valid JSON with trailing whitespace preserved: HTTP 200
+RESULT: 0 failure(s)
