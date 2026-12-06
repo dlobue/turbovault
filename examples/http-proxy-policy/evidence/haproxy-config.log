@@ -1,0 +1,1 @@
+haproxy -c -f /policy/haproxy-rejected.cfg EXIT=0
